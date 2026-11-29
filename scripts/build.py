@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from example_pages import publish_examples
 from html import escape
 import json
 from pathlib import Path
@@ -55,6 +56,7 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        publish_examples(stage, root, tool)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

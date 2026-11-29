@@ -56,12 +56,12 @@ $('lookup-form').addEventListener('submit',e=>{e.preventDefault();search();});$(
 $('previous').addEventListener('click',()=>{offset=Math.max(0,offset-config.pageSize);drawMatches();});$('next').addEventListener('click',()=>{offset+=config.pageSize;drawMatches();});
 $('file').addEventListener('change',()=>{generation++;$('inspect').disabled=!config||!$('file').files.length;$('file-status').textContent=$('file').files.length?'File selected. Choose Inspect file header to read its first bytes.':'No file selected. Previous inspection is retained.';});
 $('inspect').addEventListener('click',inspectFile);$('save').addEventListener('click',saveInspection);
-async function loadJson(path){const response=await fetch(path);if(!response.ok)throw new Error(`Could not load ${path}.`);return response.json();}
+async function loadJson(path){const response=await fetch(new URL(path,import.meta.url));if(!response.ok)throw new Error(`Could not load ${path}.`);return response.json();}
 try{
   const [settings,database,provenance]=await Promise.all([loadJson('./config.json'),loadJson('./data/mime-db.json'),loadJson('./data/provenance.json')]);config=validateConfig(settings);index=makeIndex({...database,...config.customTypes});
   $('database-status').textContent=`${index.length.toLocaleString()} media types · mime-db ${provenance.version} · captured ${provenance.retrievedAt}`;
   $('read-limit').textContent=`At most ${config.maximumFileHeaderBytes.toLocaleString()} bytes are read. The first bytes are compared with a small, documented collection of format patterns. ZIP, Ogg and ISO media containers can hold several formats. Archives are not extracted, content is not executed, and unknown signatures stay unknown.`;
   for(const id of ['query','header-value','declared'])$(id).maxLength=config.maximumHeaderCharacters;
   for(const preset of config.presets){const button=el('button',preset.label);button.type='button';button.addEventListener('click',()=>{$('query').value=preset.query;search();});$('presets').append(button);}
-  $('query').value=config.defaultQuery;$('header-value').value='application/ld+json; charset=utf-8';search();interpretHeader();$('inspect').disabled=!$('file').files.length;
+  if(!$('query').value)$('query').value=config.defaultQuery;if(!$('header-value').value)$('header-value').value='application/ld+json; charset=utf-8';search();interpretHeader();$('inspect').disabled=!$('file').files.length;
 }catch(error){$('database-status').textContent='The local reference could not load.';$('lookup-status').textContent=error.message+' Reload to try again.';$('inspect').disabled=true;}

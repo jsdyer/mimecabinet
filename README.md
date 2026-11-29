@@ -3,7 +3,7 @@
 A local file-reference desk at **https://coolcode.ca/mimecabinet/**. Search media types and extensions, interpret a Content-Type header, or compare a file's extension, browser-reported type, optional HTTP declaration and recognized header pattern.
 
 <!-- coolcode:guide -->
-Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing.
+The example filename report.docx opens with its reference result. Worked pages explain DOCX media types and a JSON Content-Type declaration; replace either input to inspect your own value. Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing.
 <!-- /coolcode:guide -->
 
 ## What it does
@@ -85,3 +85,15 @@ python3 scripts/build.py
 The build writes only static browser assets to `dist/`; do not commit it. GitHub Actions also runs `tests/browser_smoke.py` in Chromium under `/mimecabinet/`, checks real database queries, quoted/header injection handling, a misleadingly named file with a 64 KiB read limit, JSON export and a narrow layout. A failed check prevents deployment.
 
 The app is already initialized. `scripts/init.py` belongs to its original starter and is not needed for ordinary development.
+
+
+## Worked examples and first visit
+
+The example filename report.docx opens with its reference result. Worked pages explain DOCX media types and a JSON Content-Type declaration; replace either input to inspect your own value. Examples are identified as captured, illustrative, reference-based or modelled. User input is never published as an example.
+
+- [DOCX MIME type and file extension lookup](https://coolcode.ca/mimecabinet/docx-mime-type/)
+- [JSON Content-Type and charset parameter example](https://coolcode.ca/mimecabinet/json-content-type/)
+
+The offline build uses Node.js to run the same model as the browser and Python to publish its result table alongside the prefilled workbench. The answer, inputs, source details, canonical URL and links are present in the initial HTML. Each build generates a sitemap from those pages. It does not assign a new source date to an unchanged capture or illustration.
+
+Edit `web/worked-examples.json` to change the explanations and sources or add another supported example. Keep its slug stable. The corresponding calculation and input fields are prepared in `scripts/example_data.mjs`; add a new example kind there when needed. Run the documented model tests, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`, then push to publish. Register a newly published route in the hub’s `use_cases` so it enters the main sitemap and relevant topic guides.

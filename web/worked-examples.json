@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "docx-mime-type",
+    "title": "DOCX MIME type and file extension lookup",
+    "description": "Look up the MIME type associated with a .docx filename and understand why a ZIP signature alone does not establish an Office document.",
+    "intro": "The filename report.docx is an illustrative lookup. The result comes from the bundled media-type reference; no document is uploaded or inspected by this example.",
+    "evidence": "mime-db 1.54.0, captured on 23 November 2026. A filename lookup is reference information, not validation of file bytes.",
+    "anchor": "lookup",
+    "steps": [
+      "Change report.docx to your own filename, extension or media type and choose Look up.",
+      "Select a returned type to see its known extensions and provenance.",
+      "For a file you own, use Inspect file header to compare separate filename, browser and byte-pattern observations."
+    ],
+    "notes": [
+      "DOCX files use a ZIP-based package. A ZIP header can be compatible with a DOCX declaration without proving the Office subtype or validating the document.",
+      "Multiple media types can share an extension. The lookup preserves all matching reference entries."
+    ],
+    "sources": [
+      {
+        "title": "Bundled mime-db 1.54.0",
+        "url": "https://github.com/jshttp/mime-db/tree/v1.54.0"
+      },
+      {
+        "title": "IANA media type registry",
+        "url": "https://www.iana.org/assignments/media-types/media-types.xhtml"
+      }
+    ],
+    "related": [
+      {
+        "title": "Interpret an entire HTTP response",
+        "url": "https://coolcode.ca/headerautopsy/"
+      },
+      {
+        "title": "Inspect photo metadata locally",
+        "url": "https://coolcode.ca/photolab/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "query": "report.docx",
+    "header": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "root_help": "The example filename report.docx is looked up automatically. Replace it with a filename, extension or media type. You can also inspect a local file without uploading it."
+  },
+  {
+    "slug": "json-content-type",
+    "title": "JSON Content-Type and charset parameter example",
+    "description": "Parse application/json; charset=utf-8, see the type and supplied parameter separately, and try another Content-Type value.",
+    "intro": "This example separates a common JSON Content-Type declaration into its media type and supplied charset parameter.",
+    "evidence": "The declaration is an illustrative string. Its media-type record comes from mime-db 1.54.0, captured on 23 November 2026.",
+    "anchor": "headers",
+    "steps": [
+      "Edit the Content-Type value already filled in below.",
+      "Choose Interpret header to separate its type, subtype and parameters.",
+      "Use Look up to inspect the reference entry for another media type."
+    ],
+    "notes": [
+      "The parser reports the supplied charset parameter as written. JSON interchange uses UTF-8, and the application/json registration defines no charset parameter.",
+      "A valid-looking header does not prove that the response body contains valid JSON. This tool reads the declaration without fetching its URL."
+    ],
+    "sources": [
+      {
+        "title": "Bundled mime-db 1.54.0",
+        "url": "https://github.com/jshttp/mime-db/tree/v1.54.0"
+      },
+      {
+        "title": "IANA media type registry",
+        "url": "https://www.iana.org/assignments/media-types/media-types.xhtml"
+      },
+      {
+        "title": "JSON format and media type (RFC 8259)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+      }
+    ],
+    "related": [
+      {
+        "title": "Interpret an entire HTTP response",
+        "url": "https://coolcode.ca/headerautopsy/"
+      },
+      {
+        "title": "Inspect photo metadata locally",
+        "url": "https://coolcode.ca/photolab/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "query": "application/json",
+    "header": "application/json; charset=utf-8"
+  }
+]

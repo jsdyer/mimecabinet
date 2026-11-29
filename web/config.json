@@ -1,5 +1,5 @@
 {
-  "defaultQuery": "image/jpeg",
+  "defaultQuery": "report.docx",
   "pageSize": 24,
   "maximumHeaderCharacters": 8192,
   "maximumFileHeaderBytes": 65536,
