@@ -6,3 +6,12 @@
 @media(max-width:600px){.example-guide{margin:1rem .3rem;padding:1rem}.example-links{display:block}.example-links li{margin:.4rem 0}.example-table table{font-size:.85rem}}
 
 .hero h1{font-size:clamp(2.3rem,5.7vw,5rem);overflow-wrap:anywhere}
+
+.example-route .hero{display:block;padding-block:1.2rem}
+.example-route .hero .cabinet{display:none}
+.example-route .hero h1{font-size:clamp(1.9rem,5vw,3.25rem)}
+.quick-answer{padding:clamp(.8rem,3vw,1.6rem);border:2px solid #23433d;border-radius:.6rem;background:#fffef7;color:#17362f}
+.snippet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.45rem 1rem;padding-block:.65rem}
+.snippet code{grid-column:1;overflow-wrap:anywhere;white-space:normal;font-size:1rem;user-select:all;color:#17362f}
+.snippet button[hidden]{display:none}
+@media(max-width:680px){.snippet{grid-template-columns:minmax(0,1fr)}.snippet button{justify-self:start}}

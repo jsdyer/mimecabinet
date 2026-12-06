@@ -65,3 +65,22 @@ try{
   for(const preset of config.presets){const button=el('button',preset.label);button.type='button';button.addEventListener('click',()=>{$('query').value=preset.query;search();});$('presets').append(button);}
   if(!$('query').value)$('query').value=config.defaultQuery;if(!$('header-value').value)$('header-value').value='application/ld+json; charset=utf-8';search();interpretHeader();$('inspect').disabled=!$('file').files.length;
 }catch(error){$('database-status').textContent='The local reference could not load.';$('lookup-status').textContent=error.message+' Reload to try again.';$('inspect').disabled=true;}
+
+for (const button of document.querySelectorAll('.snippet button')) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const code = button.previousElementSibling;
+    const status = document.getElementById('copy-status');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = button.textContent.slice(5) + ' copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Copy the selected text with your device’s copy command.';
+    }
+  });
+}

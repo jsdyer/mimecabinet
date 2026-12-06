@@ -2,8 +2,8 @@
   {
     "slug": "docx-mime-type",
     "title": "DOCX MIME type and file extension lookup",
-    "description": "Look up the MIME type associated with a .docx filename and understand why a ZIP signature alone does not establish an Office document.",
-    "intro": "The filename report.docx is an illustrative lookup. The result comes from the bundled media-type reference; no document is uploaded or inspected by this example.",
+    "description": "Copy the DOCX MIME type or HTTP Content-Type header for Microsoft Word documents. Check a filename or inspect a local file without uploading it.",
+    "intro": "Use the first value when a form asks for a MIME type. Use the full header when serving a .docx file over HTTP.",
     "evidence": "mime-db 1.54.0, captured on 23 November 2026. A filename lookup is reference information, not validation of file bytes.",
     "anchor": "lookup",
     "steps": [

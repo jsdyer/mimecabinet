@@ -38,7 +38,7 @@ def guide(example, tool, all_examples):
         '<section class="example-guide" id="worked-example" aria-labelledby="worked-title">'
         f'<p class="example-kicker">Worked example · {escape(tool["title"])}</p>'
         '<h2 id="worked-title">What this example shows</h2>'
-        f'<p>{escape(example["intro"])}</p><p><strong>{escape(example["summary"])}</strong></p>'
+        f'<p><strong>{escape(example["summary"])}</strong></p>'
         f'<p>{escape(example["evidence"])}</p><div class="example-table" tabindex="0" role="region" aria-label="Worked result">'
         f'<table><thead><tr>{heading}</tr></thead><tbody>{rows}</tbody></table></div>'
         f'{details}<h3>Try it with your own input</h3><ol>{steps}</ol>'
@@ -103,7 +103,21 @@ def publish_examples(stage, root, tool):
         child = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: '<link rel="canonical" href="' + url + '">', child, count=1)
         child = re.sub(r'<h1\b[^>]*>.*?</h1>', lambda _: '<h1>' + escape(example['title']) + '</h1>', child, count=1, flags=re.S)
         child = child.replace('<body', '<body class="example-route" data-example="' + example['slug'] + '" data-example-kind="' + escape(example.get('kind', ''), quote=True) + '"', 1)
-        child = child.replace('<!-- WORKED_EXAMPLES -->', guide(example, tool, examples))
+        media = example['header']
+        if example['slug'] == 'docx-mime-type' and example['rows'][0][0] != media:
+            raise ValueError('DOCX quick answer disagrees with the reference lookup')
+        snippets = [('HTTP Content-Type', 'Content-Type: ' + media)]
+        if example['slug'] == 'docx-mime-type':
+            snippets.insert(0, ('MIME type', media))
+        answers = ''.join(
+            f'<div class="snippet"><strong>{escape(label)}</strong><code>{escape(value)}</code>'
+            f'<button type="button" hidden>Copy {escape(label)}</button></div>'
+            for label, value in snippets)
+        quick = ('<section class="quick-answer" aria-label="Copy values">' + answers
+                 + '<p id="copy-status" role="status"></p><a href="#lookup">Look up another type</a>'
+                 + ' · <a href="#file-section">Inspect a local file</a></section>')
+        child = re.sub(r'<p class="intro">.*?</p>', lambda _: '<p class="intro">' + escape(example['intro']) + '</p>', child, count=1)
+        child = child.replace('<!-- WORKED_EXAMPLES -->', quick + guide(example, tool, examples))
         child = fill_fields(child, example['fields'])
         child = social_metadata(child, example['title'], example['description'], url)
         target = stage / example['slug']

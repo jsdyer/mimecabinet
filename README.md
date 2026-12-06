@@ -97,3 +97,5 @@ The example filename report.docx opens with its reference result. Worked pages e
 The offline build uses Node.js to run the same model as the browser and Python to publish its result table alongside the prefilled workbench. The answer, inputs, source details, canonical URL and links are present in the initial HTML. Each build generates a sitemap from those pages. It does not assign a new source date to an unchanged capture or illustration.
 
 Edit `web/worked-examples.json` to change the explanations and sources or add another supported example. Keep its slug stable. The corresponding calculation and input fields are prepared in `scripts/example_data.mjs`; add a new example kind there when needed. Run the documented model tests, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`, then push to publish. Register a newly published route in the hub’s `use_cases` so it enters the main sitemap and relevant topic guides.
+
+The DOCX and JSON reference pages show copyable HTTP headers before the editable lookup. DOCX also offers the bare MIME type. If clipboard access is unavailable, the button selects the text for manual copying.

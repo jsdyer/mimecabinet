@@ -30,6 +30,15 @@ def main():
                     expect(page.locator('#record')).to_contain_text(expected)
                     expect(page.locator('#header-result')).to_contain_text(expected)
                     assert page.locator('#worked-example').is_visible()
+                    page.set_viewport_size({'width':320,'height':780})
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>window.copied=text}})")
+                    page.get_by_role('button',name='Copy HTTP Content-Type').click()
+                    assert page.evaluate('window.copied') == 'Content-Type: ' + page.locator('#header-value').input_value()
+                    if slug.startswith('docx'):
+                        page.get_by_role('button',name='Copy MIME type').click()
+                        assert page.evaluate('window.copied') == expected
+                    page.set_viewport_size({'width':1280,'height':1000})
                 page.goto(f'http://127.0.0.1:{server.server_port}/mimecabinet/')
                 expect(page.locator('#database-status')).to_contain_text('mime-db 1.54.0')
                 expect(page.locator('#record')).to_contain_text('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
